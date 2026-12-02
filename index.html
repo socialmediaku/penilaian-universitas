@@ -296,7 +296,7 @@ $('f').addEventListener('submit',e=>{
   document.querySelectorAll('.gf-err').forEach(x=>x.textContent='This is a required question');
   let all=true;for(const k in ok){$(k).classList.toggle('bad',!ok[k]);if(!ok[k])all=false}
   if(!all){document.querySelector('.gf-card.bad').scrollIntoView({behavior:'smooth',block:'center'});return}
-  $('cap').textContent='For you, '+HER;
+  $('cap').textContent='For My Beautiful sayangku, '+HER;
   go('p2');buildBouquet();petals(26);setTimeout(()=>petals(18),4000);
 });
 $('clr').addEventListener('click',()=>{$('f').reset();document.querySelectorAll('.gf-card.bad').forEach(c=>c.classList.remove('bad'))});
