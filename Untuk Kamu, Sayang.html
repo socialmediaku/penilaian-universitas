@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Kamu, Sayang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap">
+<style>
+:root{--bg1:#2a0510;--bg2:#5a0b1c;--rose:#c4162a;--cream:#fff8f1;--ink:#3b1a20;--soft:#f6e3e3;--gold:#d9a85b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1f040b;--bg2:#4a0917;--cream:#fdf3ea;--ink:#34161b}}
+:root[data-theme="dark"]{--bg1:#1f040b;--bg2:#4a0917;--cream:#fdf3ea;--ink:#34161b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Poppins',system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 50% 20%,var(--bg2),var(--bg1) 75%);background-color:var(--bg1);overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:2}
+.page.active{display:flex;animation:fade .9s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* form */
+.card{background:var(--cream);color:var(--ink);width:100%;max-width:460px;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.card header{background:linear-gradient(135deg,#7a1020,#a3182c);color:#fff;text-align:center;padding:26px 20px 20px}
+.card header .crest{font-size:38px}
+.card header h1{font-family:'Playfair Display',Georgia,serif;font-size:21px;margin:6px 0 2px;letter-spacing:.06em}
+.card header p{margin:0;font-size:12.5px;opacity:.85}
+form{padding:24px 24px 28px}
+label,.lbl{display:block;font-size:13px;font-weight:500;margin-bottom:7px}
+input[type=text]{width:100%;padding:13px 14px;border:1.5px solid #e1c8c8;border-radius:10px;font:inherit;background:#fff;color:var(--ink);margin-bottom:20px}
+input[type=text]:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(196,22,42,.15)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.opts label{margin:0;cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;text-align:center;padding:13px 8px;border:1.5px solid #e1c8c8;border-radius:10px;background:#fff;font-size:14px;transition:.2s}
+.opts input:checked+span{border-color:var(--rose);background:var(--soft);color:#8a0715;font-weight:500}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:14px 26px;background:linear-gradient(135deg,#c4162a,#8a0715);color:#fff;font-weight:500;letter-spacing:.03em;box-shadow:0 8px 22px rgba(196,22,42,.4);transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+form button{width:100%}
+.err{color:#b00020;font-size:12.5px;min-height:18px;margin:-8px 0 10px}
+.note{font-size:11.5px;text-align:center;color:#8a6a6e;margin-top:14px}
+/* google-forms style */
+#p1{background:#f0ebf8;color:#202124;justify-content:flex-start;padding-top:24px}
+.gf{width:100%;max-width:640px;font-family:Roboto,Arial,sans-serif}
+.gf-card{background:#fff;border:1px solid #dadce0;border-radius:8px;padding:22px 24px;margin-bottom:12px}
+.gf-head{border-top:10px solid #673ab7}
+.gf-head h1{font-size:30px;font-weight:400;margin:0 0 6px}
+.uni{font-size:15px;font-weight:500;color:#673ab7;margin:0 0 10px}
+.gf-head p{font-size:14px;line-height:1.5;margin:0 0 8px}
+.gf-head hr{border:0;border-top:1px solid #dadce0;margin:14px 0}
+.req{color:#d93025;font-size:13px}
+.gf .q{font-size:16px;font-weight:400;margin:0 0 14px;display:block}
+.q span{color:#d93025}
+.gf input.gf-in{width:60%;border:0;border-bottom:1px solid #dadce0;border-radius:0;padding:6px 0;margin:0;font-size:15px;background:transparent;color:#202124}
+.gf input.gf-in:focus{border-bottom:2px solid #673ab7;box-shadow:none}
+.gf .gf-radio{display:flex;align-items:center;gap:14px;padding:8px 0;font-size:14px;cursor:pointer;position:relative;margin:0}
+.gf-radio input{position:absolute;opacity:0}
+.gf-radio i{width:18px;height:18px;border:2px solid #5f6368;border-radius:50%;display:inline-block;position:relative}
+.gf-radio input:checked+i{border-color:#673ab7}
+.gf-radio input:checked+i:after{content:"";position:absolute;inset:3px;background:#673ab7;border-radius:50%}
+.gf-err{color:#d93025;font-size:12px;margin-top:10px;display:none}
+.gf-card.bad{border-color:#d93025}.bad .gf-err{display:block}
+.gf-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.gf-btn{border-radius:4px;padding:10px 24px;background:#673ab7;box-shadow:none;font-weight:500;font-size:14px}
+.gf-btn:hover{transform:none;background:#5b32a3}
+.gf-clear{background:transparent;color:#673ab7;box-shadow:none;border-radius:4px;padding:10px 12px;font-size:14px}
+.gf-clear:hover{transform:none;background:#f3ecfb}
+.gf select{padding:9px 10px;border:1px solid #dadce0;border-radius:4px;font:inherit;font-size:14px;color:#202124;background:#fff;min-width:160px}
+.gf textarea{width:100%;border:0;border-bottom:1px solid #dadce0;font:inherit;font-size:14px;padding:6px 0;resize:vertical;background:transparent;color:#202124;border-radius:0}
+.gf textarea:focus{outline:none;border-bottom:2px solid #673ab7}
+.gf-radio.ck i{border-radius:3px}
+.gf-radio.ck input:checked+i{background:#673ab7}
+.gf-radio.ck input:checked+i:after{inset:auto;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;background:transparent;border-radius:0;transform:rotate(45deg)}
+.scale{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#5f6368}
+.gf .gf-scale{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;position:relative;margin:0;font-size:13px}
+.gf-scale input{position:absolute;opacity:0}
+.gf-scale i{width:18px;height:18px;border:2px solid #5f6368;border-radius:50%;display:inline-block;position:relative}
+.gf-scale input:checked+i{border-color:#673ab7}
+.gf-scale input:checked+i:after{content:"";position:absolute;inset:3px;background:#673ab7;border-radius:50%}
+@media(max-width:520px){.gf input.gf-in{width:100%}.scale span{display:none}}
+/* bouquet */
+.stage{width:min(420px,92vw)}
+.stage svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.rise{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1.3s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes bloom{0%{transform:scale(0) rotate(-120deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .9s ease-out both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.paper{animation:paper 1.6s ease-out 1.2s both}
+@keyframes paper{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.sway{animation:sway 5s ease-in-out 4s infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(32px,8vw,46px);text-align:center;margin:14px 0 4px;color:#ffd9d9;opacity:0;animation:fade 1.2s ease 4.2s forwards}
+.sub{opacity:0;text-align:center;font-weight:300;font-size:14px;margin:0 0 20px;animation:fade 1.2s ease 5s forwards}
+#toLetter{opacity:0;animation:fade 1s ease 6s forwards}
+/* letter */
+.letter{background:var(--cream);color:var(--ink);width:100%;max-width:560px;border-radius:6px;padding:38px 30px 34px;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;background-image:repeating-linear-gradient(transparent 0 31px,rgba(196,22,42,.08) 31px 32px)}
+.letter:before{content:"❤";position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#a3182c;color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.letter h2{font-family:'Great Vibes',cursive;font-size:38px;font-weight:400;margin:6px 0 14px;color:#8a0715}
+.letter p{font-family:'Playfair Display',Georgia,serif;font-size:16.5px;line-height:1.85;margin:0 0 14px;opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s}
+.letter p.show{opacity:1;transform:none}
+.sign{text-align:right;font-family:'Great Vibes',cursive;font-size:34px;color:#8a0715;margin-top:10px}
+.again{margin-top:26px;background:transparent;box-shadow:none;border:1.5px solid rgba(255,255,255,.5);font-size:13px;padding:10px 20px}
+.fall{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p1">
+  <div class="gf">
+    <div class="gf-card gf-head">
+      <h1>Student Self-Assessment Review</h1>
+      <p class="uni">Universitas Terbuka</p>
+      <p>As part of his personal growth program, student <b>Alfa</b> asks the people closest to him for an honest assessment. Please answer sincerely.</p>
+      <p><b>Assessed student:</b> Alfa &nbsp;·&nbsp; <b>Program:</b> Personal Growth</p>
+      <hr>
+      <div class="req">* Indicates required question</div>
+    </div>
+    <form id="f" novalidate>
+      <div class="gf-card" id="q1">
+        <label for="nama" class="q">Full name <span>*</span></label>
+        <input type="text" id="nama" class="gf-in" placeholder="Your answer" autocomplete="name">
+        <div class="gf-err" id="e1"></div>
+      </div>
+      <div class="gf-card" id="q2">
+        <div class="q">Relationship to the participant <span>*</span></div>
+        <label class="gf-radio"><input type="radio" name="rel" value="Parent"><i></i>Parent</label>
+        <label class="gf-radio"><input type="radio" name="rel" value="Partner"><i></i>Partner</label>
+        <div class="gf-err" id="e2"></div>
+      </div>
+      <div class="gf-card" id="q3">
+        <div class="q">Overall, how would you rate Alfa? <span>*</span></div>
+        <div class="scale">
+          <span>Poor</span>
+          <label class="gf-scale">1<input type="radio" name="ov"><i></i></label>
+          <label class="gf-scale">2<input type="radio" name="ov"><i></i></label>
+          <label class="gf-scale">3<input type="radio" name="ov"><i></i></label>
+          <label class="gf-scale">4<input type="radio" name="ov"><i></i></label>
+          <label class="gf-scale">5<input type="radio" name="ov"><i></i></label>
+          <span>Excellent</span>
+        </div>
+        <div class="gf-err"></div>
+      </div>
+      <div class="gf-card" id="q4">
+        <div class="q">How well does Alfa listen to you? <span>*</span></div>
+        <label class="gf-radio"><input type="radio" name="lis"><i></i>Always</label>
+        <label class="gf-radio"><input type="radio" name="lis"><i></i>Often</label>
+        <label class="gf-radio"><input type="radio" name="lis"><i></i>Sometimes</label>
+        <label class="gf-radio"><input type="radio" name="lis"><i></i>Still learning</label>
+        <div class="gf-err"></div>
+      </div>
+      <div class="gf-card" id="q5">
+        <label for="smile" class="q">How often does Alfa make you smile? <span>*</span></label>
+        <select id="smile"><option value="">Choose</option><option>Every day</option><option>Most days</option><option>Sometimes</option><option>I’ve lost count</option></select>
+        <div class="gf-err"></div>
+      </div>
+      <div class="gf-card" id="q6">
+        <div class="q">Which of Alfa’s strengths do you see? <span>*</span></div>
+        <label class="gf-radio ck"><input type="checkbox" name="str"><i></i>Kind and caring</label>
+        <label class="gf-radio ck"><input type="checkbox" name="str"><i></i>Funny</label>
+        <label class="gf-radio ck"><input type="checkbox" name="str"><i></i>Hardworking</label>
+        <label class="gf-radio ck"><input type="checkbox" name="str"><i></i>Loyal</label>
+        <label class="gf-radio ck"><input type="checkbox" name="str"><i></i>Romantic</label>
+        <div class="gf-err"></div>
+      </div>
+      <div class="gf-card" id="q7">
+        <label for="three" class="q">Describe Alfa in three words</label>
+        <input type="text" id="three" class="gf-in" placeholder="Your answer">
+      </div>
+      <div class="gf-card" id="q8">
+        <div class="q">How likely are you to recommend Alfa as a partner? <span>*</span></div>
+        <div class="scale">
+          <span>Unlikely</span>
+          <label class="gf-scale">1<input type="radio" name="rec"><i></i></label>
+          <label class="gf-scale">2<input type="radio" name="rec"><i></i></label>
+          <label class="gf-scale">3<input type="radio" name="rec"><i></i></label>
+          <label class="gf-scale">4<input type="radio" name="rec"><i></i></label>
+          <label class="gf-scale">5<input type="radio" name="rec"><i></i></label>
+          <span>Definitely</span>
+        </div>
+        <div class="gf-err"></div>
+      </div>
+      <div class="gf-card" id="q9">
+        <label for="msg" class="q">What should Alfa improve?</label>
+        <textarea id="msg" rows="2" placeholder="Your answer"></textarea>
+      </div>
+      <div class="gf-actions">
+        <button type="submit" class="gf-btn">Submit</button>
+        <button type="button" class="gf-clear" id="clr">Clear form</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div class="stage"><svg id="bq" viewBox="0 0 400 430" aria-label="Red rose bouquet with baby’s breath"></svg></div>
+  <div class="script" id="cap">For My Beautiful Girlfriend Honoka</div>
+  <p class="sub">Every petal is one reason I’m grateful for you.</p>
+  <button id="toLetter">Open your letter 💌</button>
+</section>
+
+<section class="page" id="p3">
+  <div class="letter" id="lt">
+    <h2 id="greet">Dear My Babe Honoka,</h2>
+  </div>
+  <button class="again" id="again">↺ See the flowers again</button>
+</section>
+
+<script>
+// ===== Ubah bagian ini sesuai keinginanmu =====
+const HER = "Honoka";
+const FROM_NAME = "Alfa";
+const LETTER = [
+  "一番美しくて、可愛くて、誰よりも大切で、心から愛しているほのかへ。",
+
+"今、どんな気持ちで過ごしているかな？ 少しは元気になれたかな？ もし少しでも気持ちが楽になっていたら、僕は本当に嬉しいよ。でも、もしまだ少し辛い気持ちが残っているなら、このメッセージが、今までよりも少しでもほのかの心を温かくしてくれたらいいなと思っています。",
+
+"お花、とても綺麗でしょう？ このお花は、昨日の夜に僕が描いたものなんだ。沖縄で、以前ほのかにプレゼントしたお花に似せて描いてみたよ。あのお花は本当に綺麗で、いい香りがしたね。まるで、いつも美しく輝いていて、いい香りがするほのかみたいだね。",
+
+"僕はいつだって、ほのかに幸せでいてほしいし、笑顔でいてほしい。たくさん笑って、楽しい時間を過ごしてほしいと思っているよ。ほのかは美しいお花のように、そして大切な宝石のように、僕にとって本当にかけがえのない存在なんだよ。",
+
+"僕はいつもほのかを愛しているよ。でも、時には何度もほのかの心を傷つけてしまったこともあるよね。それでも、僕はいつだってほのかの言葉に耳を傾けたいし、自分の過ちを認めて、きちんと謝りたいと思っているよ。",
+
+"これは、僕たちの関係の中で起きたことについて、僕からの心からの謝罪です。",
+
+"今はとても難しい状況だということも分かっているよ。でも、どんなことがあっても、僕はほのかが帰ってきてくれるのをずっと待っているよ。そして、またほのかを強く抱きしめて、涙を流しながら、自分がしてしまったすべての過ちについて謝りたい。",
+
+"僕が悪かった。本当にごめんね。でも、僕は自分の過ちから学び、少しずつでも成長していきたいといつも思っているよ。",
+
+"僕に自分の気持ちを話してくれて、本当にありがとう。ベイビーが僕に対する気持ちを話してくれたこと、正直に言うと、僕はとても嬉しかったよ。",
+
+"これからも、僕たちの関係についての悩みや、ベイビー自身の気持ちを、いつでも素直に話してほしいな。そうやって心を開いてくれることを、僕は本当に大切に思っているよ。",
+
+"そして、またお互いに抱きしめ合って、以前のようにロマンチックで、お互いを深く愛し合える二人に戻れたらいいな。",
+
+"僕はベイビーと一緒に過ごす時間が本当に恋しいよ。電話で話したり、何気ないことを話して笑い合ったり、一緒にゲームをしたり、抱きしめ合ったり……。",
+
+"ベイビーが僕に「愛してる」と言ってくれたり、キスしてくれたりするときも、僕は本当に幸せな気持ちになるんだよ。",
+
+"僕の足りないところや欠点を受け入れて、辛抱強く向き合ってくれてありがとう。そして、僕の小さな成長や頑張りを、自分のことのように喜んでくれてありがとう。",
+
+"ほのかと一緒に、これからも成長していきたい。もっと相手の話に耳を傾けられる人に、もっと思いやりのある人に、そして毎日少しずつでも、今まで以上に深くほのかを愛せる人になりたい。",
+
+"心から愛しているよ、ほのか。",
+  "I love you, today, tomorrow, and always."
+];
+// ===============================================
+const $=id=>document.getElementById(id);
+const go=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+function rose(x,y,s,d){
+  let o='';
+  for(let i=0;i<6;i++)o+=`<ellipse cx="0" cy="-22" rx="20" ry="24" transform="rotate(${i*60})" fill="#9c0f1f" stroke="#5e0510" stroke-width="1"/>`;
+  for(let i=0;i<5;i++)o+=`<ellipse cx="0" cy="-13" rx="14" ry="17" transform="rotate(${20+i*72})" fill="#bd1428" stroke="#7a0a15" stroke-width=".8"/>`;
+  for(let i=0;i<4;i++)o+=`<ellipse cx="0" cy="-7" rx="9" ry="11" transform="rotate(${45+i*90})" fill="#d92035" stroke="#8a0715" stroke-width=".7"/>`;
+  o+=`<circle r="6" fill="#8a0715"/><path d="M-5 0C-5-6 5-6 5 0C5 5-3 5-3 1" fill="none" stroke="#4a040d" stroke-width="1.2"/>`;
+  o+=`<ellipse cx="-14" cy="-26" rx="8" ry="4" fill="#fff" opacity=".14" transform="rotate(-30 -14 -26)"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s*.9})"><g class="bloom" style="animation-delay:${d}s">${o}</g></g>`;
+}
+function spray(x0,y0,x1,y1,d){
+  const cx=(x0+x1)/2+(rnd()-.5)*30,cy=(y0+y1)/2-10;
+  let o=`<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="#7f8f6a" stroke-width=".9"/>`;
+  for(let i=0;i<5;i++){const a=rnd()*6.28,r=rnd()*9;
+    const px=x1+Math.cos(a)*r,py=y1+Math.sin(a)*r;
+    o+=`<path d="M${x1} ${y1}L${px} ${py}" stroke="#8d9a78" stroke-width=".5"/><circle cx="${px}" cy="${py}" r="${2.2+rnd()*1.8}" fill="#fff"/>`;}
+  return `<g class="pop" style="animation-delay:${d}s">${o}</g>`;
+}
+function buildBouquet(){
+  seed=7;let back='',front='',roses='';
+  for(let i=0;i<40;i++){const a=Math.PI+rnd()*Math.PI*1.0-Math.PI*.0;
+    const ex=200+Math.cos(a)*(140+rnd()*55),ey=215+Math.sin(a)*(120+rnd()*45)+ (Math.sin(a)>-.3?20:0);
+    back+=spray(200,300,ex,ey,2.4+rnd()*1.6);}
+  [[200,105,1],[135,135,.95],[265,135,.95],[92,190,.9],[190,178,1.05],[260,190,1],[322,200,.85],[150,240,.92],[235,242,.95],[300,252,.8],[100,250,.8]]
+   .forEach((r,i)=>roses+=rose(r[0],r[1],r[2],.5+i*.17));
+  for(let i=0;i<22;i++){const x=85+rnd()*230,y=235+rnd()*50;
+    front+=spray(x,y+22,x+(rnd()-.5)*20,y,3.2+rnd()*1.4);}
+  const paper=`<g class="paper">
+   <path d="M30 245Q200 335 370 245L262 415H138Z" fill="#fff" fill-opacity=".62" stroke="#fff" stroke-opacity=".9"/>
+   <path d="M30 245L140 413L58 330Z" fill="#fff" fill-opacity=".45"/>
+   <path d="M370 245L260 413L342 330Z" fill="#fff" fill-opacity=".45"/>
+   <path d="M120 285L175 410M280 285L225 410M200 300V412" stroke="#fff" stroke-opacity=".8" fill="none"/>
+   <g transform="translate(200 395)"><path d="M0 0C-30-22-48-4-30 10C-20 16-8 8 0 0C8 8 20 16 30 10C48-4 30-22 0 0Z" fill="#f4b6c0" stroke="#e08a99"/><circle r="6" fill="#e08a99"/></g></g>`;
+  $('bq').innerHTML=`<g class="rise"><g class="sway">${back}${roses}${front}${paper}</g></g>`;
+}
+function petals(n,host){
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fall';
+    const s=10+Math.random()*10;
+    e.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*1.35}px;border-radius:60% 40% 60% 40%;background:${Math.random()>.4?'#c4162a':'#e8546a'};opacity:.8;animation-duration:${6+Math.random()*6}s;animation-delay:${Math.random()*4}s`;
+    document.body.appendChild(e);setTimeout(()=>e.remove(),14000);}
+}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('nama').value.trim(),r=document.querySelector('input[name=rel]:checked');
+  const ck=s=>!!document.querySelector(s+':checked');
+  const ok={q1:!!n,q2:!!r,q3:ck('input[name=ov]'),q4:ck('input[name=lis]'),q5:!!$('smile').value,q6:ck('input[name=str]'),q8:ck('input[name=rec]')};
+  document.querySelectorAll('.gf-err').forEach(x=>x.textContent='This is a required question');
+  let all=true;for(const k in ok){$(k).classList.toggle('bad',!ok[k]);if(!ok[k])all=false}
+  if(!all){document.querySelector('.gf-card.bad').scrollIntoView({behavior:'smooth',block:'center'});return}
+  $('cap').textContent='For you, '+HER;
+  go('p2');buildBouquet();petals(26);setTimeout(()=>petals(18),4000);
+});
+$('clr').addEventListener('click',()=>{$('f').reset();document.querySelectorAll('.gf-card.bad').forEach(c=>c.classList.remove('bad'))});
+$('toLetter').addEventListener('click',()=>{
+  go('p3');petals(14);
+  const lt=$('lt');lt.querySelectorAll('p,.sign').forEach(x=>x.remove());
+  $('greet').textContent='Dear '+HER+',';
+  const els=LETTER.map(t=>{const p=document.createElement('p');p.textContent=t;lt.appendChild(p);return p});
+  const s=document.createElement('p');s.className='sign';s.textContent='— '+FROM_NAME;lt.appendChild(s);els.push(s);
+  els.forEach((p,i)=>setTimeout(()=>p.classList.add('show'),600+i*1700));
+});
+$('again').addEventListener('click',()=>{go('p2');buildBouquet();petals(16)});
+</script>
+</body>
+</html>
